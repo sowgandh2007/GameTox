@@ -23,6 +23,8 @@ font-family:monospace;border:2px solid #8ff0a4;}
 """, unsafe_allow_html=True)
 
 DETAILS = {
+    "Binary Extra Trees": "Extra Trees trained directly on toxic/non-toxic labels, with improved normalization.",
+    "Binary + feedback": "Binary Extra Trees with improved normalization and 48 manually labelled feedback examples. Optimized for exploratory moderation testing.",
     "Standard": "Extra Trees with character-level TF-IDF and Chi-square feature selection.",
     "Lightweight": "Logistic Regression designed for fast, lightweight text classification.",
     "Robust augmentation": "Extra Trees trained with additional spelling-distorted messages.",
@@ -36,11 +38,15 @@ def cached_model(name):
     return load_model(name)
 
 mode = st.selectbox("Select model", list(MODES),
-                    index=list(MODES).index("Dual normalization") if "Dual normalization" in MODES else 0)
+                    index=list(MODES).index("Binary + feedback") if "Binary + feedback" in MODES else 0)
 with st.container(border=True):
     st.markdown("**Model details**")
     st.write(DETAILS.get(mode, "Experimental text classification model."))
-    if mode == "Dual normalization":
+    if mode == "Binary + feedback":
+        st.caption("Binary development accuracy: 89.23% validation · 89.95% external")
+    elif mode == "Binary Extra Trees":
+        st.caption("Binary development accuracy: 90.06% validation · 91.77% external")
+    elif mode == "Dual normalization":
         st.caption("Development validation accuracy: 79.01% · Three-class macro F1: 0.7239")
     elif mode == "Standard":
         st.caption("Development validation accuracy: 77.90%")
@@ -58,7 +64,8 @@ if run:
         st.warning("Enter a message first.")
     else:
         try:
-            model = cached_model(mode)
+            with st.spinner("Loading model (first use may involve training)..."):
+                model = cached_model(mode)
             result, elapsed = classify(model, [message])
             row = result.iloc[0]
             predicted = int(row["class"])
@@ -71,4 +78,4 @@ if run:
             st.error("Unable to classify the message. Check that the model files are available.")
             st.code(str(exc))
 
-st.caption("Experimental ML learning project · Classes 1 and 2 are grouped as toxic · Human review only")
+st.caption("Experimental ML learning project · Binary toxicity detection · Original models group classes 1 and 2 as toxic · Human review only")
