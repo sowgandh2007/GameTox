@@ -1,0 +1,44 @@
+{
+  "train": {
+    "n": 1448,
+    "counts": {
+      "0": 779,
+      "1": 306,
+      "2": 363
+    }
+  },
+  "validation": {
+    "n": 362,
+    "counts": {
+      "0": 195,
+      "1": 76,
+      "2": 91
+    }
+  },
+  "original_test_development": {
+    "n": 628,
+    "counts": {
+      "0": 344,
+      "1": 118,
+      "2": 166
+    }
+  },
+  "external_development": {
+    "n": 2965,
+    "counts": {
+      "0": 1629,
+      "1": 420,
+      "2": 916
+    }
+  },
+  "exact_overlap": {
+    "validation": 0,
+    "original_test_development": 0,
+    "external_development": 0
+  },
+  "normalized_overlap_diagnostic": {
+    "validation": 0,
+    "original_test_development": 0,
+    "external_development": 2
+  }
+}

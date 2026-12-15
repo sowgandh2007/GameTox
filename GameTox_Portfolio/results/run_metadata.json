@@ -1,0 +1,6 @@
+{
+  "seed": 42,
+  "folds": 3,
+  "sklearn": "1.8.0",
+  "note": "All holdouts previously examined; no independent final test."
+}

@@ -1,0 +1,8 @@
+{
+  "mode": "original project",
+  "selected": "balanced",
+  "train": 1448,
+  "holdout": 362,
+  "synthetic": 240,
+  "note": "Synthetic labels provisional; holdout not independent of historical project use. Do not deploy automatically."
+}

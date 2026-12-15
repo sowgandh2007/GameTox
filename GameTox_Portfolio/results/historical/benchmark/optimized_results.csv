@@ -1,0 +1,7 @@
+Model,CV Macro F1,Parameters
+VotingEnsemble,0.7491116483962246,Hard voting - top classifiers
+ExtraTrees,0.7440643537059377,"{'selector__percentile': 50, 'model__n_estimators': 300, 'model__min_samples_leaf': 2, 'model__max_depth': None, 'model__class_weight': None, 'features': TfidfVectorizer(analyzer='char_wb', max_df=0.95, max_features=3000, min_df=2,
+                ngram_range=(2, 5), sublinear_tf=True)}"
+LogisticRegression,0.7378266133467503,"{'selector__percentile': 50, 'model__class_weight': None, 'model__C': 10, 'features': TfidfVectorizer(analyzer='char_wb', max_df=0.95, max_features=3000, min_df=2,
+                ngram_range=(2, 5), sublinear_tf=True)}"
+LinearSVM,0.7344314668571569,Original benchmark settings
