@@ -1,22 +1,34 @@
 # GameTox
-Machine learning-based gaming chat toxicity detection using NLP, classical ML and transformers.
 
-## Learning goals
-- Data analysis with NumPy, Pandas and Matplotlib.
-- NLP with Bag of Words and TF-IDF.
-- Compare Naive Bayes, Logistic Regression and linear SVM.
-- Evaluate precision, recall, F1 and PR-AUC.
-- Optional DistilBERT and Streamlit demo.
+An AI-assisted student machine learning project exploring gaming chat toxicity detection with classical NLP and ML.
 
-## Setup (Windows PowerShell)
+**Live demo:** [gametox.streamlit.app](https://gametox.streamlit.app/)
+
+The mobile-friendly retro dashboard offers Balanced Extra Trees, lightweight Logistic Regression and Dual Normalization Extra Trees. It combines ML predictions with a narrow rule for known obfuscated insults; rule-based flags are identified separately. Outputs are experimental and intended for human review, not automatic bans.
+
+## Learning outcomes
+
+- Bag of Words, TF-IDF and word/character n-grams.
+- Text preprocessing and normalization.
+- Naive Bayes as a text classification baseline.
+- Overfitting, class imbalance, precision, recall and macro F1.
+- Practical familiarity with scikit-learn.
+
+The final three-class pipeline improved over the initial baseline, but severe-toxicity detection and generalization remain limitations. Evaluation datasets were used during development; results are not independent final-test estimates.
+
+## Run locally
+
+From the repository root, using Python 3.12 on Windows:
+
 ```powershell
+cd GameTox_Portfolio
 python -m venv .venv
-.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-## Roadmap
-See [learning plan](docs/learning-plan.md).
+See [project documentation](GameTox_Portfolio/README.md) for experiments, methodology, results and limitations, and the [original learning plan](docs/learning-plan.md) for the initial study roadmap.
 
-## Data and status
-Candidate datasets: GameTox and Jigsaw Toxic Comments. Verify licensing, availability and label compatibility before use. Do not commit raw chat or personal data. No trained models yet; predictions are intended for human review, not automatic bans.
+## Data and responsible use
+
+Dataset annotation and redistribution rights require further verification. Avoid exposing raw chat or personal information. This is a learning prototype, not a production moderation service.
