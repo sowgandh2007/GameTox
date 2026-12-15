@@ -1,6 +1,6 @@
 """GameTox: mobile-first chat moderation demo."""
 import streamlit as st
-from src.predict import MODES, load_model, classify
+from src.predict import load_model, classify
 
 st.set_page_config(page_title="GameTox", page_icon="🎮", layout="centered")
 st.markdown("""
@@ -23,33 +23,23 @@ font-family:monospace;border:2px solid #8ff0a4;}
 """, unsafe_allow_html=True)
 
 DETAILS = {
-    "Binary Extra Trees": "Extra Trees trained directly on toxic/non-toxic labels, with improved normalization.",
-    "Binary + feedback": "Binary Extra Trees with improved normalization and 48 manually labelled feedback examples. Optimized for exploratory moderation testing.",
-    "Standard": "Extra Trees with character-level TF-IDF and Chi-square feature selection.",
-    "Lightweight": "Logistic Regression designed for fast, lightweight text classification.",
-    "Robust augmentation": "Extra Trees trained with additional spelling-distorted messages.",
-    "Dual normalization": "Extra Trees combining original and normalized character-level TF-IDF features.",
     "Balanced": "Extra Trees with balanced class weights.",
-    "Feedback trained": "Experimental model retrained with additional manually labelled examples.",
+    "Lightweight": "Logistic Regression designed for fast, lightweight text classification.",
+    "Dual normalization": "Extra Trees combining original and normalized character-level TF-IDF features.",
 }
 
 @st.cache_resource
 def cached_model(name):
     return load_model(name)
 
-mode = st.selectbox("Select model", list(MODES),
-                    index=list(MODES).index("Binary + feedback") if "Binary + feedback" in MODES else 0)
+mode = st.selectbox("Select model", ["Balanced", "Lightweight", "Dual normalization"], index=2)
 with st.container(border=True):
     st.markdown("**Model details**")
     st.write(DETAILS.get(mode, "Experimental text classification model."))
-    if mode == "Binary + feedback":
-        st.caption("Binary development accuracy: 89.23% validation · 89.95% external")
-    elif mode == "Binary Extra Trees":
-        st.caption("Binary development accuracy: 90.06% validation · 91.77% external")
-    elif mode == "Dual normalization":
+    if mode == "Dual normalization":
         st.caption("Development validation accuracy: 79.01% · Three-class macro F1: 0.7239")
-    elif mode == "Standard":
-        st.caption("Development validation accuracy: 77.90%")
+    elif mode == "Balanced":
+        st.caption("Development validation accuracy: 77.35%")
     elif mode == "Lightweight":
         st.caption("Development validation accuracy: 74.59%")
     st.caption("Results from development data, not guaranteed real-world accuracy.")
@@ -64,7 +54,7 @@ if run:
         st.warning("Enter a message first.")
     else:
         try:
-            with st.spinner("Loading model (first use may involve training)..."):
+            with st.spinner("Loading model..."):
                 model = cached_model(mode)
             result, elapsed = classify(model, [message])
             row = result.iloc[0]
