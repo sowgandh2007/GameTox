@@ -6,7 +6,12 @@ import pandas as pd
 ROOT=Path(__file__).resolve().parents[1]
 MODES={'Standard':'baseline','Lightweight':'lightweight','Robust augmentation':'robust','Dual normalization':'dual_normalized','Balanced':'balanced'}
 
+MODES.update({'Binary Extra Trees':'binary','Binary + feedback':'binary_feedback'})
+
 def load_model(name):
+    if MODES[name] in ('binary','binary_feedback'):
+        from src.binary_model import train_binary
+        return train_binary(feedback=MODES[name]=='binary_feedback')
     return joblib.load(ROOT/'models'/f'{MODES[name]}.joblib')
 
 def classify(model,messages):
