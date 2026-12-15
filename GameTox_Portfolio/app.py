@@ -58,12 +58,14 @@ if run:
                 model = cached_model(mode)
             result, elapsed = classify(model, [message])
             row = result.iloc[0]
-            predicted = int(row["class"])
-            if predicted == 0:
+            if not bool(row["toxic"]):
                 st.success("NON-TOXIC")
             else:
                 st.error("TOXIC — review recommended")
-            st.caption(f"Model: {mode} · Inference: {elapsed:.2f} ms")
+            if row["decision_source"] == "rule":
+                st.caption("Flagged by shared obfuscation rule · Human review recommended")
+            else:
+                st.caption(f"Model: {mode} · Inference: {elapsed:.2f} ms")
         except Exception as exc:
             st.error("Unable to classify the message. Check that the model files are available.")
             st.code(str(exc))
