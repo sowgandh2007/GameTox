@@ -27,8 +27,8 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-See [project documentation](GameTox_Portfolio/README.md) for experiments, methodology, results and limitations, and the [original learning plan](docs/learning-plan.md) for the initial study roadmap.
+See [project documentation](GameTox_Portfolio/README.md) for experiments, methodology, results and limitations, and the [original learning plan](GameTox_Portfolio/docs/original-learning-plan.md) for the initial study roadmap.
 
 ## Data and responsible use
 
-Dataset annotation and redistribution rights require further verification. Avoid exposing raw chat or personal information. This is a learning prototype, not a production moderation service.
+This public release does not distribute the training or evaluation messages, feedback records, or message-level error exports. The demo uses fitted models and does not need those datasets. See [data and provenance](GameTox_Portfolio/docs/DATA_AND_PROVENANCE.md) for the source and limitations. This is a learning prototype, not a production moderation service.

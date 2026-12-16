@@ -1,6 +1,4 @@
-numpy
-pandas
+-r GameTox_Portfolio/requirements.txt
 matplotlib
 seaborn
-scikit-learn
 jupyter

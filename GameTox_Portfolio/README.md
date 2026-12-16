@@ -12,7 +12,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m streamlit run app.py
 ```
 
-No retraining is required. Five fitted pipelines are bundled, serialized with scikit-learn 1.8.0. Only load trusted local model files. If desired, reproduce the new experiment with `python -m src.train` in the same environment. Run `python -m unittest discover -s tests -v` for tests. Open `presentation.html` directly in a browser for an offline summary (no Python required).
+No retraining is required. Five fitted pipelines are bundled, serialized with scikit-learn 1.8.0. Only load trusted local model files. The demo uses fitted models and does not need chat datasets. Reproducing training with `python -m src.train` requires separately obtained data you are authorized to use. The public notebooks have saved outputs cleared. Run `python -m unittest discover -s tests -v` for tests. Open `presentation.html` directly in a browser for an offline summary (no Python required).
 
 ## Latest reproducible results
 
@@ -36,7 +36,7 @@ Dual normalization was highest in this run's 3-fold CV macro F1 (.7348) and is t
 - `results/`: new audited metrics, confusion matrices and timings; `historical/` contains earlier uploaded results.
 - `notebooks/`: original nonempty learning notebooks. Archived notebooks may have old paths and extra dependencies; not needed for the application.
 - `docs/`: learning guide, provenance, presentation notes.
-- `tests/`: four automated tests (normalization, split isolation, model predictions, blank input).
+- `tests/`: automated tests for normalization, model predictions and blank input, plus a split-isolation check when authorized local data is present.
 
 ## Evaluation protocol and limitations
 
