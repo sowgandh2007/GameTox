@@ -1,24 +1,37 @@
-"""Shared prediction API. Load only model files you trust."""
+"""GameTox inference. Keep base-model scores separate from scan decisions."""
 from pathlib import Path
-import time
 import re
+import time
 import unicodedata
+
 import joblib
 import pandas as pd
-ROOT=Path(__file__).resolve().parents[1]
-MODES={'Standard':'baseline','Lightweight':'lightweight','Robust augmentation':'robust','Dual normalization':'dual_normalized','Balanced':'balanced'}
 
-MODES.update({'Binary Extra Trees':'binary','Binary + feedback':'binary_feedback'})
+from src.spelling import recover_spelling
+
+ROOT = Path(__file__).resolve().parents[1]
+MODES = {
+    "Standard": "baseline",
+    "Lightweight": "lightweight",
+    "Robust augmentation": "robust",
+    "Dual normalization": "dual_normalized",
+    "Balanced": "balanced",
+    "Binary Extra Trees": "binary",
+    "Binary + feedback": "binary_feedback",
+}
+
 
 def load_model(name):
-    if MODES[name] in ('binary','binary_feedback'):
+    artifact = MODES[name]
+    if artifact in ("binary", "binary_feedback"):
         from src.binary_model import train_binary
-        return train_binary(feedback=MODES[name]=='binary_feedback')
-    return joblib.load(ROOT/'models'/f'{MODES[name]}.joblib')
+        return train_binary(feedback=artifact == "binary_feedback")
+    return joblib.load(ROOT / "models" / f"{artifact}.joblib")
 
-# Narrow shared moderation rule for ambiguous @ substitutions in "noob".
-# Keep the model prediction and probabilities intact for evaluation.
+
+# Preserve the original narrow policy as a last resort, separately attributed.
 OBFUSCATED_INSULT = re.compile(r"(?<![\w@])n(?=[o0@]*@)[o0@]{2,}b(?![\w@])")
+
 
 def moderation_decision(text, predicted_class):
     normalized = unicodedata.normalize("NFKC", str(text)).lower()
@@ -26,17 +39,43 @@ def moderation_decision(text, predicted_class):
         return True, "rule"
     return int(predicted_class) != 0, "model"
 
-def classify(model,messages):
-    texts=[str(m).lower().strip() for m in messages]
-    if not texts or any(not m for m in texts):raise ValueError('Messages cannot be blank.')
-    start=time.perf_counter()
-    probs=model.predict_proba(texts)
-    elapsed=(time.perf_counter()-start)*1000
-    classes=list(model.classes_)
-    result=[]
-    for original,p in zip(messages,probs):
-        i=int(p.argmax());row={'message':str(original),'class':int(classes[i]),'score':float(p[i])}
-        row.update({f'p{int(c)}':float(v) for c,v in zip(classes,p)})
-        row['toxic'], row['decision_source'] = moderation_decision(original, row['class'])
-        result.append(row)
-    return pd.DataFrame(result),elapsed
+
+def classify(model, messages):
+    """Batch original and changed texts in one call. Raw class/score/p* stay intact."""
+    originals = [str(message) for message in messages]
+    texts = [message.lower().strip() for message in originals]
+    start = time.perf_counter()
+    recovered = [recover_spelling(text) for text in texts]
+    if not texts or any(not text.strip() for text in recovered):
+        raise ValueError("Messages cannot be blank.")
+
+    inputs = texts.copy()
+    indices = []
+    for i, (text, candidate) in enumerate(zip(texts, recovered)):
+        if candidate != text:
+            indices.append(len(inputs))
+            inputs.append(candidate)
+        else:
+            indices.append(i)
+
+    probabilities = model.predict_proba(inputs)
+    classes = list(model.classes_)
+    rows = []
+    for i, j in enumerate(indices):
+        raw = probabilities[i]
+        final = probabilities[j]
+        raw_label = int(classes[raw.argmax()])
+        final_label = int(classes[final.argmax()])
+        source = "recovered" if i != j else "model"
+        toxic = final_label != 0
+        if not toxic:
+            toxic, fallback = moderation_decision(originals[i], final_label)
+            if fallback == "rule":
+                source = fallback
+        rows.append({
+            "message": originals[i], "class": raw_label, "score": float(raw.max()),
+            **{f"p{int(c)}": float(p) for c, p in zip(classes, raw)},
+            "model_input": recovered[i], "scan_class": final_label,
+            "spelling_changed": i != j, "toxic": toxic, "decision_source": source,
+        })
+    return pd.DataFrame(rows), (time.perf_counter() - start) * 1000

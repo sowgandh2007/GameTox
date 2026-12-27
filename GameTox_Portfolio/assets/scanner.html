@@ -1,0 +1,58 @@
+<style>
+.stApp {
+  background-color:#0c1020; color:#eef1ff;
+  background-image:radial-gradient(ellipse 36rem 27rem at 50% 0%, #26245099, transparent),
+    linear-gradient(#8b9fff08 1px, transparent 1px),linear-gradient(90deg,#8b9fff08 1px,transparent 1px);
+  background-size:auto,28px 28px,28px 28px;
+}
+[data-testid="stHeader"] {background:#0c1020;}
+.block-container {max-width:36rem; padding:4.7rem 1.15rem 2.5rem;}
+.brand,.verdict-title,.source,.stButton button p,.reading {
+  font-family:"Cascadia Mono",Consolas,"Liberation Mono",monospace;
+}
+.brand {display:flex;align-items:center;gap:16px;margin-bottom:8px;}
+.brand svg {width:62px;height:auto;flex-shrink:0;filter:drop-shadow(4px 4px 0 #504384);}
+.brand .wordmark {font-weight:950;font-size:clamp(1.9rem,8.8vw,2.7rem);line-height:1.08;
+  letter-spacing:.035em;color:#f4f2ff;text-shadow:3px 3px #534285;}
+.brand .wordmark span {color:#66f4cb;}
+.brand .subtitle {color:#c5cbea;font:500 .94rem/1.5 system-ui,sans-serif;}
+[data-testid="stWidgetLabel"] p {font-weight:600;color:#e0e6ff;}
+[data-testid="stTextArea"] textarea {font:400 1.03rem/1.5 system-ui,sans-serif; padding:12px 14px;}
+[data-baseweb="textarea"],[data-baseweb="select"] > div {border-radius:8px;border-color:#454c6c;}
+.st-key-examples {margin-top:-6px;}
+.st-key-examples button {border:1px solid #474e74; background:#181f38;
+  border-radius:7px; min-height:40px; padding:4px 14px; color:#c9d1ff;}
+.st-key-examples button:hover {border-color:#67f5ce;color:#67f5ce;}
+.st-key-examples button p {font-size:.9rem;}
+.stButton button[kind="primary"] {background:#66f4cb;color:#0c1826;border:0;
+  box-shadow:0 4px #268976;min-height:49px;border-radius:7px;margin-bottom:4px;}
+.stButton button[kind="primary"]:hover {background:#92ffe0;}
+.stButton button[kind="primary"]:active {transform:translateY(2px);box-shadow:0 2px #268976;}
+.stButton button[kind="primary"] p {font-size:1rem;font-weight:800;letter-spacing:.075em;}
+.stButton button:focus-visible {outline:3px solid #ded4ff;outline-offset:3px;}
+.verdict {border-radius:8px;padding:14px 18px;border:1px solid; border-left-width:5px;}
+.alert {color:#ff91ac;background:#2b1b30;border-color:#ab4968;}
+.clear {color:#66f4cb;background:#112c30;border-color:#328476;}
+.verdict-title {font-weight:900;font-size:1.45rem;letter-spacing:.045em;line-height:1.25;}
+.detail {color:#edf0ff;line-height:1.55;margin:4px 0;overflow-wrap:anywhere;white-space:pre-wrap;}
+.reading {color:#fff;font-weight:700;}
+.source {font-size:.8rem;color:#c6cbe2;margin-top:6px;}
+[data-testid="stExpander"] details {background:#151b30;border-color:#363e60;}
+@media(max-width:480px) {
+ .block-container {padding:4.1rem 1rem 2rem;}
+ .brand {gap:12px;margin-bottom:2px;}
+ .brand svg {width:50px;}
+ .brand .subtitle {font-size:.82rem;}
+ .st-key-examples button {min-height:44px;padding:4px 12px;}
+}
+</style>
+<div class="brand">
+<svg viewBox="0 0 20 18" shape-rendering="crispEdges" aria-hidden="true">
+<path fill="#66f4cb" d="M2 0h16v1h1v1h1v11h-1v1h-1v1H8v1H6v1H4v1H2v-4H1v-1H0V2h1V1h1z"/>
+<path fill="#11192d" d="M3 3h14v1h1v7h-1v1H3v-1H2V4h1z"/>
+<path fill="#bfa5ff" d="M5 5h2v4H5zM13 5h2v4h-2zM8 9h4v1H8z"/>
+<path fill="#ff97bf" d="M4 9h2v1H4zM14 9h2v1h-2z"/>
+</svg>
+<div><div class="wordmark" role="heading" aria-level="1">GAME<span>TOX</span></div>
+<div class="subtitle">Gaming chat toxicity detector</div></div>
+</div>

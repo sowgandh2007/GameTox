@@ -1,20 +1,22 @@
 # GameTox — Robust gaming chat classification
 
-**An applied ML portfolio project, not a production moderation service.** A retro arcade dashboard compares lightweight classical ML pipelines for Dota 2 chat and tests resistance to simulated spelling obfuscation.
+**[Try the scanner](https://gametox.streamlit.app/) · [Binary evaluation and spelling recovery](../README.md#evaluation)**
+
+A retro arcade dashboard compares lightweight classical ML pipelines for Dota 2 chat and tests resistance to simulated spelling obfuscation.
 
 ## Run on Windows (Python 3.12 recommended)
 
-Extract the ZIP to a new folder. Open that folder in VS Code. In PowerShell:
+Open the repository root in PowerShell and run
 
 ```powershell
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m streamlit run app.py
+.\.venv\Scripts\python.exe -m pip install -r GameTox_Portfolio/requirements.txt
+.\.venv\Scripts\python.exe -m streamlit run GameTox_Portfolio/app.py
 ```
 
-No retraining is required. Five fitted pipelines are bundled, serialized with scikit-learn 1.8.0. Only load trusted local model files. The demo uses fitted models and does not need chat datasets. Reproducing training with `python -m src.train` requires separately obtained data you are authorized to use. The public notebooks have saved outputs cleared. Run `python -m unittest discover -s tests -v` for tests. Open `presentation.html` directly in a browser for an offline summary (no Python required).
+For the remaining commands, change into GameTox_Portfolio. No retraining is required. Five fitted pipelines are bundled, serialized with scikit-learn 1.8.0. Only load trusted local model files. The demo uses fitted models and does not need chat datasets. Reproducing training with `python -m src.train` requires separately obtained data you are authorized to use. The public notebooks have saved outputs cleared. Run `python -m unittest discover -s tests -v` for tests. Open `presentation.html` directly in a browser for an offline summary (no Python required).
 
-## Latest reproducible results
+## Original three-class experiments
 
 | Model | Validation accuracy | Validation macro F1 | External development accuracy | External macro F1 |
 |---|---:|---:|---:|---:|
@@ -29,18 +31,18 @@ Dual normalization was highest in this run's 3-fold CV macro F1 (.7348) and is t
 ## Organization
 
 - `src/`: normalization, reproducible training/evaluation, shared inference API.
-- `app.py`: live message, batch CSV, benchmarks, architecture.
+- `app.py`: mobile message scanner with three model choices, spelling recovery and model details.
 - `experiments/augmentation.py`: retained original synthetic and augmentation experiment; run `python -m experiments.augmentation --root . --out results/augmentation_rerun`.
 - `experiments/benchmark.py`: reconstructed optional 13-algorithm/3-representation benchmark (not executed in this cleanup; historical exact tuning notebook missing).
 - `models/`: five newly fitted pipelines, with preprocessing bundled.
 - `results/`: new audited metrics, confusion matrices and timings; `historical/` contains earlier uploaded results.
 - `notebooks/`: original nonempty learning notebooks. Archived notebooks may have old paths and extra dependencies; not needed for the application.
 - `docs/`: learning guide, provenance, presentation notes.
-- `tests/`: automated tests for normalization, model predictions and blank input, plus a split-isolation check when authorized local data is present.
+- `tests/`: automated tests for the dashboard, spelling recovery, model predictions and blank input, plus a split-isolation check when authorized local data is present.
 
 ## Evaluation protocol and limitations
 
-Training 1,448, validation 362, original test development 628, external development 2,965. Exact lowercased/trimmed duplicates and conflicting labels removed within the splits; training has zero exact overlap with each evaluation split. Two normalized-text overlaps with external data remain diagnostic of possible near-duplicates, not necessarily duplicates. Original and external test sets have already been examined, so neither qualifies as a fresh final test. Original match metadata unavailable in these files. The original dataset's precise annotation guidelines and redistribution rights remain unverified. Display names are provisional. Synthetic distortions inherit labels and are not real attacks or human-annotated examples. The synthetic class-2 dataset did not improve earlier cross-validation. Scores are uncalibrated and not grounds for automatic bans. Real-time deployment, cross-game generalization, context-aware classification and fresh independently annotated evaluation remain future work.
+Training 1,448, validation 362, original test development 628, external development 2,965. Exact lowercased/trimmed duplicates and conflicting labels removed within the splits; training has zero exact overlap with each evaluation split. Two normalized-text overlaps with external data remain diagnostic of possible near-duplicates, not necessarily duplicates. Original and external test sets have already been examined, so neither qualifies as a fresh final test. Original match metadata unavailable in these files. The original dataset's precise annotation guidelines and redistribution rights remain unverified. Display names are provisional. Synthetic distortions inherit labels and are not real attacks or human-annotated examples. The synthetic class-2 dataset did not improve earlier cross-validation. Scores are uncalibrated and not grounds for automatic bans. Cross-game generalization, context-aware classification and fresh independently annotated evaluation remain future work.
 
 ## Authorship / learning
 
